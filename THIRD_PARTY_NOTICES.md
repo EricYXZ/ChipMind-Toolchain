@@ -17,6 +17,12 @@ The [MIT License](LICENSE) applies to this repository's original documentation. 
 | Nangate45 / FreePDK45 | See the standard-cell library and rule notices in the [ORFS Nangate45 platform](https://github.com/The-OpenROAD-Project/OpenROAD-flow-scripts/tree/master/flow/platforms/nangate45). Use the license shipped with each library or deck. |
 | SKY130HD and GF180MCU-C | The upstream [SkyWater SKY130 PDK](https://github.com/google/skywater-pdk/blob/main/LICENSE) and [GF180MCU PDK](https://github.com/google/gf180mcu-pdk/blob/main/LICENSE) use Apache-2.0. The ORFS platform directories carry the notices for the platform files, standard-cell libraries and verification decks included in the image. |
 
+## Cloud image v1.10.10 / 云镜像 v1.10.10
+
+The cloud image uses [Ubuntu Server cloud images](https://cloud-images.ubuntu.com/releases/resolute/release/). The [installed package inventory](docs/releases/v1.10.10-cloud-ubuntu-packages.tsv) records binary and source package versions. Use the [Ubuntu package archive](https://archive.ubuntu.com/ubuntu/) or [Ubuntu source package index](https://launchpad.net/ubuntu/+source) to find the sources for those versions. The cloud image retains Ubuntu package copyright notices in `/usr/share/doc`. The [KLayout source information](sources/klayout/0.30.12-chipmind.1/) links the locked upstream revision and provides the downstream patch, build script, and license notices.
+
+云镜像以官方 Ubuntu Server 云镜像为基础。[软件包清单](docs/releases/v1.10.10-cloud-ubuntu-packages.tsv)记录二进制和源码包版本，可通过上述 Ubuntu 软件包归档和源码索引查询。镜像保留了系统软件包的版权文件。[KLayout 源码说明](sources/klayout/0.30.12-chipmind.1/)提供固定的上游提交、下游补丁、构建脚本和许可说明。
+
 ## Corresponding source status / 对应源码状态
 
 The [v1.9.6 inventory](docs/releases/v1.9.6.md) identifies the released volumes, image identities and patched KLayout build. A public location containing the exact KLayout patch and build instructions has yet to be recorded for these binaries. The release also needs a complete mapping from binary package and image contents to their exact source, notices, and applicable redistribution terms. Upstream project references identify the components while those release-specific records are being completed. [GNU guidance on corresponding source](https://www.gnu.org/licenses/gpl-faq.html#SourceAndBinaryOnDifferentSites)

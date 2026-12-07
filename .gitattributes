@@ -1,0 +1,4 @@
+sources/klayout/0.30.12-chipmind.1/*.patch -text -whitespace
+sources/klayout/0.30.12-chipmind.1/COPYRIGHT -text -whitespace
+sources/klayout/0.30.12-chipmind.1/LICENSE -text -whitespace
+sources/klayout/0.30.12-chipmind.1/*.sh text eol=lf
