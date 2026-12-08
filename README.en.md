@@ -9,15 +9,18 @@ The ChipMind Agentic EDA project maintains this public mirror of signed runtime 
 
 ## One-command cloud deployment
 
-On an Ubuntu Server 26.04 LTS x86_64 instance with sudo, run the command below. It installs host dependencies and Docker, pulls the ORFS, simulation and KLayout environments from GHCR, and uses the host’s existing SSH server and keys. The ORFS image includes Nangate45 typical and FreePDK45 rules.
+On an Ubuntu Server 26.04 LTS x86_64 instance with sudo, run the command below. It installs host dependencies and Docker, pulls the ORFS, simulation and KLayout environments from Docker Hub, and uses the host’s existing SSH server and keys. The ORFS image includes Nangate45 typical and FreePDK45 rules.
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/EricYXZ/ChipMind-Toolchain/main/cloud/deploy.sh | sudo bash -s -- --ssh-user "$USER"
 ```
 
-The script pulls both execution images by digest and verifies the SHA-256 of the KLayout component. It grants the selected user Docker group membership, which provides host administrator privileges. Reconnect over SSH, select the SSH backend in the workbench, and enter a host-key-verified SSH alias and a remote workspace. The server needs access to GHCR and an Ubuntu APT mirror.
+The script pulls both execution images by digest and verifies the SHA-256 of the KLayout component. It grants the selected user Docker group membership, which provides host administrator privileges. Reconnect over SSH, select the SSH backend in the workbench, and enter a host-key-verified SSH alias and a remote workspace. The server needs access to Docker Hub and an Ubuntu APT mirror.
 
- `docker pull ghcr.io/ericyxz/chipmind-toolchain:orfs-v1.10.14`
+```bash
+docker pull docker.io/ericyexuanzhe/chipmind-toolchain:orfs-v1.10.14
+docker pull docker.io/ericyexuanzhe/chipmind-toolchain:simulation-v1.10.14
+```
 
 [v1.10.10 QCOW2 / legacy](docs/releases/v1.10.10-cloud.md)
 
@@ -43,3 +46,5 @@ The v1.10.10 desktop manifests cover these two platforms. The shared EDA archive
 The original documentation in this repository is under the MIT License. Tools, Linux packages, PDKs, rules and other third-party components in release assets retain their respective copyright and license terms. See the [third-party notices](THIRD_PARTY_NOTICES.md) for component provenance and corresponding-source status.
 
 Collaborators can report download or verification problems through the project's collaboration channel. Include the app version, operating system, asset name and a redacted error message. See the [security policy](SECURITY.md) for security reports and the [contribution guide](CONTRIBUTING.md) for documentation changes.
+
+Maintainers can run `registry/publish.py` on a release station signed in to Docker Hub. For GitHub Actions publication, configure the repository secrets `DOCKERHUB_USERNAME` and `DOCKERHUB_TOKEN` with write access to the target image repository.

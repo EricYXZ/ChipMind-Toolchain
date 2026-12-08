@@ -3,7 +3,7 @@
 set -Eeuo pipefail
 
 version=1.10.14
-registry=ghcr.io/ericyxz/chipmind-toolchain
+registry=docker.io/ericyexuanzhe/chipmind-toolchain
 runtime_sha=e8cf453d53d4d6c5cab910a0d8189ad0b578fd67ba853e902bf43bee20e48ef3
 orfs_id=sha256:ee88641037a1c8e3403203bdca2b6256bf44a7957fa26719c8463ba638d76f9d
 simulation=chipmind/orfs-simulation:nangate45-v1

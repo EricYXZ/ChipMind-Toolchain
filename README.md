@@ -9,15 +9,18 @@ ChipMind Toolchain 由 ChipMind Agentic EDA 项目维护，为桌面应用的首
 
 ## 云服务器一键部署
 
-在可使用 sudo 的 Ubuntu Server 26.04 LTS x86_64 实例上运行以下命令。脚本安装 Docker 及系统依赖，从 GHCR 拉取 ORFS、仿真工具和 KLayout 运行环境。Nangate45 typical 和 FreePDK45 规则随 ORFS 镜像提供。服务器沿用现有 SSH 服务和密钥。
+在可使用 sudo 的 Ubuntu Server 26.04 LTS x86_64 实例上运行以下命令。脚本安装 Docker 及系统依赖，从 Docker Hub 拉取 ORFS、仿真工具和 KLayout 运行环境。Nangate45 typical 和 FreePDK45 规则随 ORFS 镜像提供。服务器沿用现有 SSH 服务和密钥。
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/EricYXZ/ChipMind-Toolchain/main/cloud/deploy.sh | sudo bash -s -- --ssh-user "$USER"
 ```
 
-部署脚本按固定摘要拉取两张执行镜像，并校验 KLayout 组件的 SHA-256。它会把指定账号加入 Docker 组，该组具有主机管理员权限。重新登录 SSH 后，在工作台中选择 SSH 后端，填写已验证主机指纹的 SSH 别名和远程工作目录。部署时需要访问 GHCR 和 Ubuntu APT 软件源。
+部署脚本按固定摘要拉取两张执行镜像，并校验 KLayout 组件的 SHA-256。它会把指定账号加入 Docker 组，该组具有主机管理员权限。重新登录 SSH 后，在工作台中选择 SSH 后端，填写已验证主机指纹的 SSH 别名和远程工作目录。部署时需要访问 Docker Hub 和 Ubuntu APT 软件源。
 
- `docker pull ghcr.io/ericyxz/chipmind-toolchain:orfs-v1.10.14`
+```bash
+docker pull docker.io/ericyexuanzhe/chipmind-toolchain:orfs-v1.10.14
+docker pull docker.io/ericyexuanzhe/chipmind-toolchain:simulation-v1.10.14
+```
 
 [v1.10.10 QCOW2 / legacy](docs/releases/v1.10.10-cloud.md)
 
@@ -43,3 +46,5 @@ v1.10.10 的桌面清单对应上述两个平台。共享的 EDA 镜像包含 OR
 本仓库自有文档采用 MIT 许可证。发布资产里的工具、Linux 软件包、PDK、规则和其他第三方组件各自沿用其版权和许可条款。组件级来源及对应源码的核对状态见[第三方声明](THIRD_PARTY_NOTICES.md)。
 
 协作者可通过项目协作渠道反馈下载或校验问题，并附应用版本、操作系统、资产名称和脱敏后的错误。安全问题请参阅[安全策略](SECURITY.md)。文档贡献见[贡献说明](CONTRIBUTING.md)。
+
+维护者可以在已登录 Docker Hub 的发布机上运行 `registry/publish.py`。使用 GitHub Actions 发布时，在本仓库配置具有目标仓库写权限的 `DOCKERHUB_USERNAME` 和 `DOCKERHUB_TOKEN` Secrets。

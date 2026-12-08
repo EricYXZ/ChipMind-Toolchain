@@ -10,7 +10,7 @@ import subprocess
 import tarfile
 import tempfile
 
-REGISTRY = 'ghcr.io/ericyxz/chipmind-toolchain'
+REGISTRY = 'docker.io/ericyexuanzhe/chipmind-toolchain'
 MIRROR = 'EricYXZ/ChipMind-Toolchain'
 KEY = '-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAyxz8hth6Y/u8dIXOeqvnCrAivsODlXyMhoUTXz81+GE=\n-----END PUBLIC KEY-----\n'
 LOCK = {'orfs': 'sha256:ee88641037a1c8e3403203bdca2b6256bf44a7957fa26719c8463ba638d76f9d',
