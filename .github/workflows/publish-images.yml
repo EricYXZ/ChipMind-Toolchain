@@ -1,0 +1,26 @@
+name: Publish verified toolchain images
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Signed toolchain release (e.g. v1.10.14)
+        required: true
+        type: string
+permissions:
+  contents: read
+  packages: write
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Publish locked OCI images
+        env:
+          REGISTRY_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ inputs.tag }}
+        run: |
+          set -eu
+          sudo apt-get -q update
+          sudo apt-get -qy install skopeo
+          printf '%s' "$REGISTRY_TOKEN" | skopeo login --username "$GITHUB_ACTOR" --password-stdin ghcr.io
+          python3 registry/publish.py "$TAG"
