@@ -1,0 +1,106 @@
+{
+  "schemaVersion": 1,
+  "appVersion": "1.10.14",
+  "target": "windows-x64",
+  "components": [
+    {
+      "name": "wsl-runtime.msi",
+      "size": 367788032,
+      "sha256": "2313efc5873e3f8552f42e77f950fabd913c0289078fa89d2100f3421a525eaa",
+      "parts": [
+        {
+          "name": "windows-x64-wsl-runtime.msi.part001",
+          "size": 367788032,
+          "sha256": "2313efc5873e3f8552f42e77f950fabd913c0289078fa89d2100f3421a525eaa"
+        }
+      ]
+    },
+    {
+      "name": "wsl-rootfs.tar",
+      "size": 1609170944,
+      "sha256": "ae8c6b14851f4c74ef425beff3eb2a7519ea68f5c4e7bd38047d03313b0b5525",
+      "parts": [
+        {
+          "name": "windows-x64-wsl-rootfs.tar.part001",
+          "size": 268435456,
+          "sha256": "eb286ce5360562eb1d4b08f219a67467e0a5bbe84e6ddc9cf421512b8fcbf864"
+        },
+        {
+          "name": "windows-x64-wsl-rootfs.tar.part002",
+          "size": 268435456,
+          "sha256": "10d37a104bbc2304f368dc38eefa26f377f7ae51aa2fc13a00a89557a2fe8415"
+        },
+        {
+          "name": "windows-x64-wsl-rootfs.tar.part003",
+          "size": 268435456,
+          "sha256": "99c240e040db8b89aad76c5a753d021bcf759362d6f624a6c9c76f648527d52e"
+        },
+        {
+          "name": "windows-x64-wsl-rootfs.tar.part004",
+          "size": 268435456,
+          "sha256": "53d2e85aeefa9fca066a6a9458c9494273eb6c25749758ea2a957b5c733d024c"
+        },
+        {
+          "name": "windows-x64-wsl-rootfs.tar.part005",
+          "size": 268435456,
+          "sha256": "529f3f20225302b190d9f83a48dd7afe45a22cc29d39260f28af0d21c53540a6"
+        },
+        {
+          "name": "windows-x64-wsl-rootfs.tar.part006",
+          "size": 266993664,
+          "sha256": "0a0b05d13ba30663847be0b073a37d2c94328a74fb0fcc1187d900047301155f"
+        }
+      ]
+    },
+    {
+      "name": "orfs-images.tar",
+      "size": 1595114129,
+      "sha256": "8367ad306cc5d2cf1e2cc1d259d5d0b5a042dd27ea0861de2fd084e3b85aa4a3",
+      "parts": [
+        {
+          "name": "orfs-images.tar.part001",
+          "size": 268435456,
+          "sha256": "163f7b80c9bb7429ae606e38c23a70cc2001ecb38515d7e52704f5c6986f117a"
+        },
+        {
+          "name": "orfs-images.tar.part002",
+          "size": 268435456,
+          "sha256": "9a0122818c8714efd99d21cbb16c39c05582b5b015bec477b1013834457758fb"
+        },
+        {
+          "name": "orfs-images.tar.part003",
+          "size": 268435456,
+          "sha256": "17a5475a4d661c657811e74c8a77ef93680b01de0f48eff2137a2f17c1463846"
+        },
+        {
+          "name": "orfs-images.tar.part004",
+          "size": 268435456,
+          "sha256": "19cfedb92af7e459469c6397cd4b568b76622d9fd8766d9ddd324192de0b1066"
+        },
+        {
+          "name": "orfs-images.tar.part005",
+          "size": 268435456,
+          "sha256": "fa20763fc53a0decfd729f1d1dbc4f35b6f204040e3b980cfc5e773025857ad6"
+        },
+        {
+          "name": "orfs-images.tar.part006",
+          "size": 252936849,
+          "sha256": "80fef1610ca7787ab4b3baccdffb76e77d94613a36b1c013079a35e5be9df2b0"
+        }
+      ]
+    },
+    {
+      "name": "chipmind-manuals.json",
+      "size": 234612,
+      "sha256": "a603ab0cffb75d73acacec5915e4cc043351c5ec5d452edd6362e1d1af677a73",
+      "parts": [
+        {
+          "name": "chipmind-manuals.json.part001",
+          "size": 234612,
+          "sha256": "a603ab0cffb75d73acacec5915e4cc043351c5ec5d452edd6362e1d1af677a73"
+        }
+      ]
+    }
+  ],
+  "signature": "ou7NO5ZgUIc+fURgoaoUeXcW3HneMo6E43kLT2nBdeO9S90G5JnuiJosABFnKltgKRLucb/gFWUhENUXY1DvBw=="
+}

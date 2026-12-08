@@ -9,24 +9,17 @@ The ChipMind Agentic EDA project maintains this public mirror of signed runtime 
 
 ## One-command cloud deployment
 
-On an existing **Ubuntu 26.04 LTS Server x64** machine, run this line from a sudo-capable SSH account. The script installs host dependencies, downloads and verifies signed toolchain volumes, and prepares ORFS, OpenROAD, Yosys, Icarus Verilog, KLayout, and Nangate45. The selected account joins the local Docker group, which grants host administrator-equivalent access. Reconnect to SSH after the installation.
+On an Ubuntu Server 26.04 LTS x86_64 instance with sudo, run the command below. It installs host dependencies and Docker, pulls the ORFS, simulation and KLayout environments from GHCR, and uses the host’s existing SSH server and keys. The ORFS image includes Nangate45 typical and FreePDK45 rules.
 
 ```bash
-curl -fsSLO https://github.com/EricYXZ/ChipMind-Toolchain/releases/download/v1.10.10/deploy-cloud.sh && sudo bash ./deploy-cloud.sh --ssh-user "$USER"
+curl -fsSL https://raw.githubusercontent.com/EricYXZ/ChipMind-Toolchain/main/cloud/deploy.sh | sudo bash -s -- --ssh-user "$USER"
 ```
 
-## Image for a new cloud server
+The script pulls both execution images by digest and verifies the SHA-256 of the KLayout component. It grants the selected user Docker group membership, which provides host administrator privileges. Reconnect over SSH, select the SSH backend in the workbench, and enter a host-key-verified SSH alias and a remote workspace. The server needs access to GHCR and an Ubuntu APT mirror.
 
-Download all **five QCOW2 parts** and both SHA-256 checksum files. Verify the parts, join them, and check the resulting image in the same directory. [v1.10.10 release](https://github.com/EricYXZ/ChipMind-Toolchain/releases/tag/v1.10.10)
+ `docker pull ghcr.io/ericyxz/chipmind-toolchain:orfs-v1.10.14`
 
-```bash
-image=ChipMind-Toolchain-1.10.10-ubuntu-26.04-amd64.qcow2
-sha256sum -c "$image.parts.sha256" &&
-  cat "$image".part00[1-5] > "$image" &&
-  sha256sum -c "$image.sha256"
-```
-
-Import the resulting QCOW2 into a platform that supports custom images and cloud-init. Create an x86_64 instance and inject your SSH public key. The default login is `ubuntu` and the remote workspace is `/home/ubuntu/chipmind-workspace`. In the ChipMind Workbench runtime settings, choose **SSH server**, enter your OpenSSH alias and remote workspace, and test the connection. [Image details and qualification](docs/releases/v1.10.10-cloud.md)
+[v1.10.10 QCOW2 / legacy](docs/releases/v1.10.10-cloud.md)
 
 ## Installation and platforms
 
@@ -39,7 +32,7 @@ Download the online installer for your platform from the [application releases](
 
 The v1.10.10 desktop manifests cover these two platforms. The shared EDA archive provides ORFS implementation and simulation. ChipMind defaults to Nangate45 / FreePDK45 and also offers SKY130HD and GF180MCU-C. The application documentation and component licenses describe the supported workflows and PDK conditions. [v1.9.6 component inventory](docs/releases/v1.9.6.md)
 
-## Versions and integrity
+## Versions and integrity (legacy volumes)
 
 - Use the installed application version to select a release. For example, application v1.10.10 uses toolchain tag `v1.10.10` and selects `toolchain-windows-x64.json` or `toolchain-linux-x64.json` for its platform.
 - Use the app to validate the signed manifest before using a volume. To troubleshoot a download, compare the matching volume's byte count and SHA-256 in the manifest using `Get-FileHash -Algorithm SHA256` on Windows or `sha256sum` on Linux.

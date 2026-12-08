@@ -9,28 +9,21 @@ ChipMind Toolchain 由 ChipMind Agentic EDA 项目维护，为桌面应用的首
 
 ## 云服务器一键部署
 
-在已有的 **Ubuntu 26.04 LTS Server x64** 上，以有 sudo 权限的 SSH 账号运行下面这一行。脚本安装系统依赖，下载并验证签名工具链分卷，准备 ORFS、OpenROAD、Yosys、Icarus Verilog、KLayout 和 Nangate45 工艺环境。指定的账号会加入本机 Docker 组，该组具备主机管理员级权限。安装完成后请重新登录 SSH。
+在可使用 sudo 的 Ubuntu Server 26.04 LTS x86_64 实例上运行以下命令。脚本安装 Docker 及系统依赖，从 GHCR 拉取 ORFS、仿真工具和 KLayout 运行环境。Nangate45 typical 和 FreePDK45 规则随 ORFS 镜像提供。服务器沿用现有 SSH 服务和密钥。
 
 ```bash
-curl -fsSLO https://github.com/EricYXZ/ChipMind-Toolchain/releases/download/v1.10.10/deploy-cloud.sh && sudo bash ./deploy-cloud.sh --ssh-user "$USER"
+curl -fsSL https://raw.githubusercontent.com/EricYXZ/ChipMind-Toolchain/main/cloud/deploy.sh | sudo bash -s -- --ssh-user "$USER"
 ```
 
-## 新建云服务器镜像
+部署脚本按固定摘要拉取两张执行镜像，并校验 KLayout 组件的 SHA-256。它会把指定账号加入 Docker 组，该组具有主机管理员权限。重新登录 SSH 后，在工作台中选择 SSH 后端，填写已验证主机指纹的 SSH 别名和远程工作目录。部署时需要访问 GHCR 和 Ubuntu APT 软件源。
 
-从发行页下载 QCOW2 的 **5 个分卷**及两份 SHA-256 校验单。在同一目录内校验分卷、合并镜像并校验合并后的文件。 [v1.10.10 发行页](https://github.com/EricYXZ/ChipMind-Toolchain/releases/tag/v1.10.10)
+ `docker pull ghcr.io/ericyxz/chipmind-toolchain:orfs-v1.10.14`
 
-```bash
-image=ChipMind-Toolchain-1.10.10-ubuntu-26.04-amd64.qcow2
-sha256sum -c "$image.parts.sha256" &&
-  cat "$image".part00[1-5] > "$image" &&
-  sha256sum -c "$image.sha256"
-```
-
-把合并后的 QCOW2 导入支持自定义镜像和 cloud-init 的平台，创建 x86_64 实例并注入 SSH 公钥。默认账号为 `ubuntu`，远端工作目录为 `/home/ubuntu/chipmind-workspace`。在 ChipMind 工作台的运行环境配置中选择 **SSH 服务器**，填写 OpenSSH 别名和远端工作目录，再测试连接。 [镜像说明与验收](docs/releases/v1.10.10-cloud.md)
+[v1.10.10 QCOW2 / legacy](docs/releases/v1.10.10-cloud.md)
 
 ## 安装与平台
 
-从[应用发布页](https://github.com/EricYXZ/ChipMind-Agent/releases)下载对应平台的在线安装包。首次启动时，应用按自身版本和架构取得清单，验证清单签名及各分卷的 SHA-256，然后配置运行环境。
+从[应用发布页](https://github.com/EricYXZ/ChipMind-Agent/releases)下载对应平台的在线安装包。新版安装器按签名清单验证完整 OCI 组件，并拉取锁定的执行镜像。v1.10.14 及更早的已发行安装器继续使用兼容分卷。
 
 | 平台 | 首次启动配置 |
 | --- | --- |
@@ -39,7 +32,7 @@ sha256sum -c "$image.parts.sha256" &&
 
 v1.10.10 的桌面清单对应上述两个平台。共享的 EDA 镜像包含 ORFS 实现与仿真环境。ChipMind 的默认工艺为 Nangate45 / FreePDK45，也可选择 SKY130HD 或 GF180MCU-C。使用范围和工艺条件见应用文档及组件许可。 [v1.9.6 组件清单](docs/releases/v1.9.6.md)
 
-## 版本与完整性
+## 版本与完整性 (历史分卷)
 
 - 以已安装的应用版本为准。例如应用 v1.10.10 使用工具链标签 `v1.10.10`，按平台读取 `toolchain-windows-x64.json` 或 `toolchain-linux-x64.json`。
 - 在使用分卷前，通过应用验证签名清单。如果需要定位下载问题，可对照清单中同名分卷的字节数和 SHA-256。Windows 使用 `Get-FileHash -Algorithm SHA256`，Linux 使用 `sha256sum`。
